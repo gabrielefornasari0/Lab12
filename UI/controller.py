@@ -59,5 +59,29 @@ class Controller:
         self._view.page.update()
 
     """Implementare la parte di ricerca del cammino minimo"""
-    # TODO
+    def handle_best_path(self,e):
+        try:
+            soglia = float(self._view.txt_soglia.value)
+        except ValueError:
+            self._view.show_alert("Inserisci un numero valido per la soglia.")
+            return
+
+
+        best_path=list(self._model.cammino_minimo_dijkstra(soglia))
+        if not best_path:
+            self._view.show_alert("Inserisci un numero valido per il cammino.")
+
+
+        self._view.lista_visualizzazione_3.controls.clear()
+        self._view.lista_visualizzazione_3.controls.append(ft.Text("Cammino minimo(ALMENO 3 NODI):"))
+        precedente= None
+        for nodo in best_path:
+            if precedente is not None:
+                peso=self._model.G[precedente][nodo]['weight']
+                self._view.lista_visualizzazione_3.controls.append(ft.Text(f"{precedente}<-->{nodo}   Peso: {peso:.2f}"))
+
+            precedente=nodo
+        self._view.page.update()
+
+        
 
